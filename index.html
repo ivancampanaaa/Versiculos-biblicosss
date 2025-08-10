@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Versículos Bíblicos</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display&display=swap');
+    body { font-family: 'Playfair Display', serif; background: #f9f7f1; margin: 0; padding: 0; display: flex; flex-direction: column; min-height: 100vh; color: #3a3a3a; }
+    header { background: #8fb4b5; padding: 20px 10px; text-align: center; font-size: 2.8rem; font-weight: bold; color: white; user-select: none; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+    main { flex-grow: 1; padding: 30px 20px; display: flex; flex-direction: column; align-items: center; }
+    #daily-verse-btn { background: #558b8b; color: white; border: none; padding: 15px 35px; border-radius: 25px; font-size: 1.3rem; font-weight: 700; cursor: pointer; box-shadow: 2px 2px 8px #406666; margin-bottom: 40px; user-select: none; transition: background 0.3s ease, transform 0.15s ease; }
+    #daily-verse-btn:hover { background: #3b6262; transform: scale(1.05); }
+    h2 { margin-bottom: 25px; }
+    .feelings { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; margin-bottom: 40px; max-width: 600px; }
+    button.feeling-btn { background: #c5d4d6; border: none; border-radius: 12px; padding: 15px 25px; font-size: 1.15rem; font-weight: 600; color: #3a3a3a; box-shadow: 2px 2px 7px #b1b7b8; cursor: pointer; transition: background 0.3s ease, transform 0.15s ease; user-select: none; display: flex; align-items: center; gap: 10px; }
+    button.feeling-btn:hover { background: #9bb5b6; transform: scale(1.05); }
+    #verse-box { max-width: 700px; background: #e7f0f1; border-radius: 18px; padding: 25px 30px; font-size: 1.4rem; font-style: italic; box-shadow: 0 4px 14px rgba(0,0,0,0.1); color: #2f4f4f; text-align: center; line-height: 1.5; min-height: 140px; display: flex; flex-direction: column; justify-content: center; }
+    #verse-ref { margin-top: 12px; font-size: 1.1rem; font-style: normal; font-weight: 600; color: #4f6f6f; }
+    footer { text-align: center; font-size: 0.9rem; color: #aaa; padding: 15px 10px; }
+  </style>
+</head>
+<body>
+  <header>Versículos Bíblicos</header>
+  <main>
+    <!-- tipo="button" para evitar comportamiento por defecto -->
+    <button id="daily-verse-btn" type="button" title="Versículo devocional del día">Devocional Diario</button>
+
+    <h2>¿Cómo te sientes hoy?</h2>
+    <div class="feelings">
+      <!-- añadidos type="button" -->
+      <button class="feeling-btn" type="button" data-feeling="happy">😊 Feliz</button>
+      <button class="feeling-btn" type="button" data-feeling="sad">😢 Triste</button>
+      <button class="feeling-btn" type="button" data-feeling="angry">😠 Enfadado</button>
+      <button class="feeling-btn" type="button" data-feeling="anxious">😟 Ansioso</button>
+      <button class="feeling-btn" type="button" data-feeling="grateful">🙏 Agradecido</button>
+      <button class="feeling-btn" type="button" data-feeling="hopeful">🌟 Esperanzado</button>
+    </div>
+
+    <div id="verse-box">Pulsa un sentimiento o el botón "Devocional Diario" para ver un versículo.</div>
+  </main>
+  <footer> © 2025 - Versículos Bíblicos </footer>
+
+  <script>
+    // Esperar al DOM para asegurarnos de que los elementos existen
+    window.addEventListener('DOMContentLoaded', () => {
+      const dailyBtn = document.getElementById('daily-verse-btn');
+      const verseBox = document.getElementById('verse-box');
+      const feelingButtons = document.querySelectorAll('.feeling-btn');
+
+      console.log('Script cargado. Botones detectados:', feelingButtons.length);
+
+      const verses = {
+        happy: [
+          { text: "¡Regocijaos siempre en el Señor! Otra vez digo: ¡Regocijaos!", ref: "Filipenses 4:4" },
+          { text: "El gozo del Señor es vuestra fortaleza.", ref: "Nehemías 8:10" },
+          { text: "Estad siempre gozosos.", ref: "1 Tesalonicenses 5:16" }
+        ],
+        sad: [
+          { text: "El Señor está cerca de los quebrantados de corazón y salva a los de espíritu abatido.", ref: "Salmos 34:18" },
+          { text: "Él sana a los quebrantados de corazón y venda sus heridas.", ref: "Salmos 147:3" },
+          { text: "Venid a mí todos los que estáis cansados y cargados, y yo os haré descansar.", ref: "Mateo 11:28" }
+        ],
+        angry: [
+          { text: "En vuestro enojo no pequéis; no se ponga el sol sobre vuestro enojo.", ref: "Efesios 4:26" },
+          { text: "El hombre iracundo levanta contiendas, pero el que tarda en airarse apacigua la rencilla.", ref: "Proverbios 15:18" },
+          { text: "No paguéis a nadie mal por mal, procurad lo bueno delante de todos los hombres.", ref: "Romanos 12:17" }
+        ],
+        anxious: [
+          { text: "Echad toda vuestra ansiedad sobre él, porque él tiene cuidado de vosotros.", ref: "1 Pedro 5:7" },
+          { text: "No se turbe vuestro corazón; creéis en Dios, creed también en mí.", ref: "Juan 14:1" },
+          { text: "El Señor es mi fortaleza y mi escudo; en él confió mi corazón.", ref: "Salmos 28:7" }
+        ],
+        grateful: [
+          { text: "Dad gracias en todo, porque esta es la voluntad de Dios para con vosotros.", ref: "1 Tesalonicenses 5:18" },
+          { text: "Entrad por sus puertas con acción de gracias.", ref: "Salmos 100:4" },
+          { text: "Bendice, alma mía, al Señor, y no olvides ninguno de sus beneficios.", ref: "Salmos 103:2" }
+        ],
+        hopeful: [
+          { text: "Porque yo sé los planes que tengo para vosotros, planes de bienestar y no de calamidad.", ref: "Jeremías 29:11" },
+          { text: "Espera en el Señor; esfuérzate, y aliéntese tu corazón.", ref: "Salmos 27:14" },
+          { text: "Porque en esperanza fuimos salvos.", ref: "Romanos 8:24" }
+        ],
+        daily: [
+          { text: "El Señor es mi pastor; nada me faltará.", ref: "Salmos 23:1" },
+          { text: "Confía en el Señor con todo tu corazón, y no te apoyes en tu propia prudencia.", ref: "Proverbios 3:5" },
+          { text: "Todo lo puedo en Cristo que me fortalece.", ref: "Filipenses 4:13" },
+          { text: "Jehová es mi luz y mi salvación; ¿de quién temeré?", ref: "Salmos 27:1" },
+          { text: "No temas, porque yo estoy contigo; no desmayes, porque yo soy tu Dios.", ref: "Isaías 41:10" }
+        ]
+      };
+
+      function showRandomVerse(category) {
+        const list = verses[category];
+        if (!list || list.length === 0) {
+          verseBox.innerHTML = "No hay versículos disponibles para esta emoción.";
+          return;
+        }
+        const randomIndex = Math.floor(Math.random() * list.length);
+        const verse = list[randomIndex];
+        verseBox.innerHTML = `<p>"${verse.text}"</p><div id="verse-ref">${verse.ref}</div>`;
+      }
+
+      // Añadimos logs para comprobar que los listeners se instalan
+      feelingButtons.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          console.log('Click en sentimiento:', btn.dataset.feeling);
+          showRandomVerse(btn.dataset.feeling);
+        });
+      });
+
+      dailyBtn.addEventListener('click', () => {
+        console.log('Click en Devocional Diario');
+        showRandomVerse('daily');
+      });
+    });
+  </script>
+</body>
+</html>
